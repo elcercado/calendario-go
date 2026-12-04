@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T13:10:43.742Z",
+ "actualizado": "2026-12-04T13:18:20.980Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -433,6 +433,16 @@
    "lugar": "Mollet del Vallès, España",
    "enlace": "https://bcngotournament.blogspot.com/p/2027-barcelona-go-tournament-en.html",
    "fuente": "egf"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Nongshim Cup",
+   "ronda": "3.ª fase",
+   "fecha": "2027-02-22",
+   "fecha_fin": "2027-02-26",
+   "lugar": "Shanghai (China)",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/nc/28/",
+   "fuente": "k2ss"
   },
   {
    "region": "europa",
