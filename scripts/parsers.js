@@ -148,6 +148,88 @@ function jugadoresK2ss(html, evento) {
   return res;
 }
 
+// Fases de las copas por eliminación (Nongshim...), anunciadas en la ficha aunque el
+// calendario mensual aún no las tenga: "3rd stage; Shanghai (China) at 2027-02-22~26"
+function fasesK2ss(html, base) {
+  const eventos = [];
+  const re = /note-description-history">\s*(\d+)(?:st|nd|rd|th) stage;\s*([^<]*?)\s+at\s+(\d{4})-(\d{2})-(\d{2})(?:~(?:(\d{4})-)?(?:(\d{2})-)?(\d{2}))?\s*</g;
+  for (const m of String(html || "").matchAll(re)) {
+    const ini = `${m[3]}-${m[4]}-${m[5]}`;
+    let fin = null;
+    if (m[8]) {
+      const mes = m[7] || m[4];
+      let anio = m[6] || m[3];
+      if (!m[6] && m[7] && m[7] < m[4]) anio = String(Number(m[3]) + 1); // p. ej. 2026-12-28~01-03
+      fin = `${anio}-${mes}-${m[8]}`;
+    }
+    eventos.push({
+      region: base.region,
+      torneo: base.torneo,
+      ronda: `${m[1]}.ª fase`,
+      jugadores: [],
+      fecha: ini,
+      fecha_fin: fin && fin !== ini ? fin : null,
+      hora_utc: null,
+      lugar: limpiar(m[2]),
+      enlace: base.enlace,
+      fuente: "k2ss",
+    });
+  }
+  return eventos;
+}
+
+// Todo lo que una ficha anuncia para el futuro, aunque el calendario mensual aún no lo tenga:
+//  - fases de copas por eliminación ("3rd stage; Shanghai (China) at 2027-02-22~26")
+//  - partidas por el título con fecha en la cabecera de la tabla "Title match"
+//  - partidas de la final de un torneo ("1st round ... 11-24" en la columna Final)
+function futurosK2ss(html, base, hoy) {
+  if (!html) return [];
+  const pad = (n) => String(n).padStart(2, "0");
+  const ev = (ronda, fecha, extra) => Object.assign({
+    region: base.region, torneo: base.torneo, ronda, jugadores: [], fecha, fecha_fin: null,
+    hora_utc: null, lugar: "", enlace: base.enlace, fuente: "k2ss", _ficha: base._ficha,
+  }, extra || {});
+  const lista = fasesK2ss(html, base).map((f) => Object.assign(f, { _ficha: base._ficha, _fase: true }));
+
+  // Partidas por el título
+  const i = html.indexOf("Title match</h3>");
+  if (i >= 0) {
+    const resto = html.slice(i);
+    const j = resto.search(/<\/TABLE>/i);
+    const tabla = j > 0 ? resto.slice(0, j) : resto;
+    const cab = tabla.split(/<TH[^>]*>/i).slice(1).map((c) =>
+      Array.from(c.matchAll(/tournament-result-item">([^<]*)</g)).map((x) => limpiar(x[1])));
+    for (const c of cab) {
+      if (!c[0] || !/^\d{4}-\d{2}-\d{2}$/.test(c[1] || "") || c[1] < hoy) continue;
+      const n = (c[0].match(/^(\d+)/) || [])[1];
+      const r = jugadoresK2ss(html, { _original: "title match", fecha: c[1] });
+      lista.push(ev(n ? `Final por el título, partida ${n}` : "Final por el título", c[1],
+        { jugadores: r.jugadores, lugar: c.slice(2).filter(Boolean).join(", ") }));
+    }
+  }
+
+  // Partidas de la final de un torneo (fechas sin año: se deduce)
+  const trozos = html.split('tournament-result match">').slice(1);
+  if (trozos.length) {
+    const finalistas = jugadoresK2ss(html, { _original: "final", fecha: "" }).jugadores;
+    const anio = Number(hoy.slice(0, 4));
+    for (const t of trozos) {
+      const it = Array.from(t.matchAll(/tournament-result-item">([\s\S]*?)<\/span>/g)).slice(0, 4).map((x) => limpiar(x[1]));
+      const md = (it[3] || "").match(/^(\d{2})-(\d{2})$/);
+      if (!md || it[2]) continue; // sin fecha o ya jugada (tiene resultado)
+      let fecha = `${anio}-${md[1]}-${md[2]}`;
+      if (fecha < hoy) {
+        const dias = (new Date(hoy) - new Date(fecha)) / 864e5;
+        if (dias < 90) continue; // fecha pasada de esta temporada
+        fecha = `${anio + 1}-${md[1]}-${md[2]}`;
+      }
+      const n = (it[0].match(/^(\d+)/) || [])[1];
+      lista.push(ev(n ? `Final, partida ${n}` : "Final", fecha, { jugadores: finalistas }));
+    }
+  }
+  return lista.filter((e) => (e.fecha_fin || e.fecha) >= hoy);
+}
+
 // ---------------------------------------------------------------------------
 // Europa: calendario de la EGF (JSON)
 // ---------------------------------------------------------------------------
@@ -291,7 +373,7 @@ function parseVcalAGA(ics, id) {
 
 if (typeof module !== "undefined") {
   module.exports = {
-    limpiar, nombreJugador, traducirRonda, separarNombreK2ss, parseK2ssMes, jugadoresK2ss,
+    limpiar, nombreJugador, traducirRonda, separarNombreK2ss, parseK2ssMes, jugadoresK2ss, fasesK2ss, futurosK2ss,
     parseEGF, parseEGFMundial, idsAGA, esTorneoAGA, parseVcalAGA, rejillaAGA, eventoRejillaAGA, fechasTexto, K2SS, AGA,
   };
 }
