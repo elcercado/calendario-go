@@ -80,27 +80,52 @@ async function europa(hoy) {
 }
 
 // --- Norteamérica --------------------------------------------------------------
+// La rejilla del calendario trae nombre y fechas de cada evento. La ficha .ics de cada evento
+// (que da la hora oficial) solo responde con una sesión de navegador: se intenta con cookies
+// y, si no funciona, se usan las fechas de la rejilla (sin hora).
 async function norteamerica(hoy) {
   const base = `${P.AGA}/content.aspx?page_id=4001&club_id=454497`;
-  const ids = new Set(P.idsAGA(await pedir(`${base}&reset=1&ecbl=36663`)));
+  const info = {};
+  const ids = new Set();
+  const leer = async (url) => {
+    const html = await pedir(url);
+    P.idsAGA(html).forEach((x) => ids.add(x));
+    Object.assign(info, P.rejillaAGA(html));
+  };
+  await leer(`${base}&reset=1&ecbl=36663`);
   const d = new Date(hoy + "T00:00:00Z");
   for (let i = 0; i < MESES_AGA; i++) {
     const f = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 15));
     const mm = String(f.getUTCMonth() + 1).padStart(2, "0"), aa = f.getUTCFullYear();
-    // El formato de fecha depende del idioma del servidor: se prueban los dos
-    for (const vd of [`${mm}/15/${aa}`, `15/${mm}/${aa}`]) {
-      P.idsAGA(await pedir(`${base}&action=cira&vd=${vd}`)).forEach((x) => ids.add(x));
-      await dormir(PAUSA_MS);
-    }
+    await leer(`${base}&action=cira&vd=${mm}/15/${aa}`);
+    await dormir(PAUSA_MS);
   }
+
+  // Sesión con cookies para intentar las fichas .ics
+  let cookies = "";
+  try {
+    const r = await fetch(`${base}&reset=1&ecbl=36663`, { headers: { "User-Agent": UA, "Accept-Language": "en-US" } });
+    const sc = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [];
+    cookies = sc.map((c) => c.split(";")[0]).join("; ");
+    await r.text();
+  } catch (e) {}
+
   const eventos = [];
+  let conHora = 0, soloFecha = 0;
   for (const id of ids) {
-    const ics = await pedir(`${P.AGA}/events2/event_vcalendar.aspx?event_id=${id}`);
+    let e = null;
+    try {
+      const r = await fetch(`${P.AGA}/events2/event_vcalendar.aspx?event_id=${id}`, {
+        headers: { "User-Agent": UA, Referer: `${base}&reset=1&ecbl=36663`, ...(cookies ? { Cookie: cookies } : {}) },
+      });
+      if (r.ok) e = P.parseVcalAGA(await r.text(), id);
+    } catch (err) {}
     await dormir(300);
-    const e = P.parseVcalAGA(ics, id);
+    if (e) conHora++;
+    else { e = P.eventoRejillaAGA(info[id], id); if (e) soloFecha++; }
     if (e && (e.fecha_fin || e.fecha) >= hoy) eventos.push(e);
   }
-  console.log(`Norteamérica: ${eventos.length} torneos (de ${ids.size} eventos revisados)`);
+  console.log(`Norteamérica: ${eventos.length} torneos (de ${ids.size} eventos revisados; ${conHora} con hora oficial, ${soloFecha} solo con fecha)`);
   return eventos;
 }
 
