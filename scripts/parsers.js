@@ -217,6 +217,42 @@ function idsAGA(html) {
   return Array.from(new Set(Array.from(String(html || "").matchAll(/item_id=(\d+)/g)).map((m) => m[1])));
 }
 
+// Datos que trae la propia rejilla del calendario: <a href='...item_id=ID' ... title='Saturday, December 5, 2026, 9:30 AM until 5:00 PM ...'> Nombre</a>
+const MESES_EN = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+const MESES_ES = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+function fechasTexto(t) {
+  const f = [];
+  const pad = (n) => String(n).padStart(2, "0");
+  for (const m of String(t).matchAll(/([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})/g)) {
+    const mes = MESES_EN[m[1].toLowerCase()];
+    if (mes) f.push(`${m[3]}-${pad(mes)}-${pad(m[2])}`);
+  }
+  for (const m of String(t).matchAll(/(\d{1,2})\s+de\s+([a-záéíóú]+)\s+de\s+(\d{4})/gi)) {
+    const mes = MESES_ES[m[2].toLowerCase()];
+    if (mes) f.push(`${m[3]}-${pad(mes)}-${pad(m[1])}`);
+  }
+  return f;
+}
+function rejillaAGA(html) {
+  const mapa = {};
+  const re = /<a href=['"][^'"]*item_id=(\d+)['"][^>]*title=['"]([^'"]*)['"][^>]*>\s*([^<]+)<\/a>/g;
+  for (const m of String(html || "").matchAll(re)) {
+    const primera = limpiar(m[2].split(/\r?\n/)[0]);
+    const f = fechasTexto(primera);
+    if (!f.length) continue;
+    mapa[m[1]] = { titulo: limpiar(m[3]), fecha: f[0], fecha_fin: f[1] && f[1] !== f[0] ? f[1] : null };
+  }
+  return mapa;
+}
+function eventoRejillaAGA(info, id) {
+  if (!info || !esTorneoAGA(info.titulo)) return null;
+  return {
+    region: "norteamerica", torneo: info.titulo, ronda: "", jugadores: [],
+    fecha: info.fecha, fecha_fin: info.fecha_fin, hora_utc: null, lugar: "",
+    enlace: `${AGA}/content.aspx?page_id=4002&club_id=454497&item_id=${id}`, fuente: "aga",
+  };
+}
+
 // Solo torneos (no clases, reuniones, retransmisiones ni el "Self-Pair" mensual)
 function esTorneoAGA(titulo) {
   if (/self-pair|board meeting|class|workshop|lesson|learn go|meetup|live ?stream|stream|lecture|teaching|social/i.test(titulo)) return false;
@@ -256,6 +292,6 @@ function parseVcalAGA(ics, id) {
 if (typeof module !== "undefined") {
   module.exports = {
     limpiar, nombreJugador, traducirRonda, separarNombreK2ss, parseK2ssMes, jugadoresK2ss,
-    parseEGF, parseEGFMundial, idsAGA, esTorneoAGA, parseVcalAGA, K2SS, AGA,
+    parseEGF, parseEGFMundial, idsAGA, esTorneoAGA, parseVcalAGA, rejillaAGA, eventoRejillaAGA, fechasTexto, K2SS, AGA,
   };
 }
