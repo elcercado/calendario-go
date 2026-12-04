@@ -1,0 +1,16 @@
+{
+  "_instrucciones": "Añade aquí torneos que no salgan en las fuentes automáticas. Copia el ejemplo, cambia los datos y borra el ejemplo. Regiones válidas: japon, corea, china, taiwan, mundial, europa, espana, norteamerica. 'hora_utc' es opcional (formato 2027-03-14T09:00:00Z); si no la pones, solo se muestra la fecha.",
+  "torneos": [
+    {
+      "_ejemplo": "BORRA ESTE BLOQUE",
+      "region": "espana",
+      "torneo": "Campeonato de España (EJEMPLO)",
+      "ronda": "",
+      "jugadores": [],
+      "fecha": "2000-01-01",
+      "fecha_fin": "2000-01-02",
+      "lugar": "Madrid, España",
+      "enlace": "https://example.com"
+    }
+  ]
+}

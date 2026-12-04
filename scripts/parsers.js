@@ -1,0 +1,261 @@
+// Funciones que convierten los datos de cada fuente en eventos del calendario.
+// Sin dependencias: funcionan igual en Node y en un navegador (así se pueden probar en cualquier sitio).
+
+// ---------------------------------------------------------------------------
+// Utilidades
+// ---------------------------------------------------------------------------
+function limpiar(s) {
+  return String(s || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// "Ichiriki Ryo (Oza)" / "(cn)Yang Dingxin(9d)" -> "Ichiriki Ryo" / "Yang Dingxin"
+function nombreJugador(s) {
+  return limpiar(s)
+    .replace(/^\((?:jp|kr|cn|tw|wr)\)\s*/i, "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
+}
+
+const ORDINALES = { "1st": "1.ª", "2nd": "2.ª", "3rd": "3.ª" };
+function ordinal(s) {
+  return ORDINALES[s] || s.replace(/(\d+)th/, "$1.ª");
+}
+
+// ---------------------------------------------------------------------------
+// Asia y torneos mundiales: Go to Everyone! (gotoeveryone.k2ss.info)
+// ---------------------------------------------------------------------------
+const K2SS = "https://gotoeveryone.k2ss.info";
+const REGION_K2SS = { jp: "japon", kr: "corea", cn: "china", tw: "taiwan", wr: "mundial" };
+
+// Traduce la parte de la ronda ("title match 4", "tournament semifinals"...) al español.
+function traducirRonda(r) {
+  let s = " " + r.trim() + " ";
+  const reglas = [
+    [/ title match (\d+) /i, " Final por el título, partida $1 "],
+    [/ title match /i, " Final por el título "],
+    [/ challenger decision match /i, " Partida por el aspirante "],
+    [/ tournament /i, " "],
+    [/ league /i, " Liga "],
+    [/ preliminary /i, " Previa "],
+    [/ final round (\d+) /i, " Final, partida $1 "],
+    [/ final round /i, " Final "],
+    [/ semifinals /i, " Semifinales "],
+    [/ quarterfinals /i, " Cuartos de final "],
+    [/ final /i, " Final "],
+    [/ playoff /i, " Desempate "],
+    [/ and /gi, " y "],
+    [/ round /gi, " ronda "],
+    [/ stage /gi, " fase "],
+    [/ main /gi, " principal "],
+  ];
+  for (const [re, rep] of reglas) s = s.replace(re, rep);
+  s = s.replace(/(\d+)(st|nd|rd|th)/g, (m) => ordinal(m));
+  s = s.replace(/\s+/g, " ").trim().toLowerCase();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+}
+
+// "Oza title match 4" -> { torneo: "Oza", ronda: "Final por el título, partida 4" }
+function separarNombreK2ss(nombre) {
+  let n = limpiar(nombre);
+  let hasta = null;
+  const mu = n.match(/\s*\(until (\d{4}-\d{2}-\d{2})\)\s*$/i);
+  if (mu) { hasta = mu[1]; n = n.slice(0, mu.index).trim(); }
+  const m = n.match(/^(.*?)\s+((?:title match|tournament|league|preliminary|challenger decision match|final|semifinals|quarterfinals|\d+(?:st|nd|rd|th) (?:round|stage)|main).*)$/i);
+  let torneo = m ? m[1] : n;
+  const ronda = m ? traducirRonda(m[2]) : "";
+  torneo = torneo.replace(/^\d+(?:st|nd|rd|th)\s+/i, "").replace(/^Female /i, "Women's ");
+  return { torneo, ronda, hasta, original: n };
+}
+
+// Lista mensual en formato JSON: [{date, items:[{name, link}]}]
+function parseK2ssMes(lista) {
+  const eventos = [];
+  for (const dia of lista || []) {
+    for (const it of dia.items || []) {
+      const partes = separarNombreK2ss(it.name);
+      const cod = (String(it.link || "").match(/^\/news\/([a-z]{2})\//) || [])[1];
+      eventos.push({
+        region: REGION_K2SS[cod] || "mundial",
+        torneo: partes.torneo,
+        ronda: partes.ronda,
+        jugadores: [],
+        fecha: dia.date,
+        fecha_fin: partes.hasta,
+        hora_utc: null,
+        lugar: "",
+        enlace: it.link ? K2SS + it.link : K2SS + "/schedules/",
+        fuente: "k2ss",
+        _original: partes.original,
+        _ficha: it.link || null,
+      });
+    }
+  }
+  return eventos;
+}
+
+// Busca jugadores (y lugar) para un evento en la ficha HTML del torneo.
+function jugadoresK2ss(html, evento) {
+  const res = { jugadores: [], lugar: "" };
+  if (!html) return res;
+  const original = evento._original || "";
+
+  // 1) Partidas por el título: tabla "Title match"
+  if (/title match/i.test(original)) {
+    const i = html.indexOf("Title match</h3>");
+    if (i >= 0) {
+      const tabla = html.slice(i, html.indexOf("</TABLE>", i) > 0 ? html.indexOf("</TABLE>", i) : html.indexOf("</table>", i));
+      const filas = tabla.split(/<TR[^>]*>/i).slice(2); // la primera fila es la cabecera
+      for (const f of filas) {
+        const td = f.match(/<TD[^>]*>([\s\S]*?)<\/TD>/i);
+        if (td) { const n = nombreJugador(td[1]); if (n) res.jugadores.push(n); }
+      }
+      // Lugar de esa partida, desde la cabecera
+      const cab = tabla.split(/<TH[^>]*>/i).slice(1).map((c) =>
+        Array.from(c.matchAll(/tournament-result-item">([^<]*)</g)).map((x) => limpiar(x[1])));
+      for (const c of cab) {
+        if (c[1] === evento.fecha) { res.lugar = c.slice(2).filter(Boolean).join(", "); break; }
+      }
+    }
+  }
+
+  // 2) Finales de torneos por eliminatoria: los finalistas son los ganadores de las semifinales
+  if (!res.jugadores.length && /final/i.test(original) && !/semifinal/i.test(original)) {
+    const ganadores = Array.from(html.matchAll(/tournament-result-item">([^<]+)<\/span><span class="tournament-result-item"><a href="[^"]*_sf_\d+"/g))
+      .map((x) => nombreJugador(x[1]));
+    if (ganadores.length === 2) res.jugadores = ganadores;
+  }
+
+  // 3) Copas por eliminación (Nongshim...): fila con la misma fecha
+  if (!res.jugadores.length && /knockout_date/.test(html)) {
+    const filas = html.split(/<li class="table-row[^"]*">/).slice(1);
+    for (const f of filas) {
+      const fecha = (f.match(/knockout_date[^>]*>\s*([\d-]+)\s*</) || [])[1];
+      if (fecha !== evento.fecha) continue;
+      const js = Array.from(f.matchAll(/knockout_player[^>]*>([\s\S]*?)<\/div>/g)).map((x) => nombreJugador(x[1]));
+      res.jugadores = js.filter(Boolean);
+      break;
+    }
+  }
+  return res;
+}
+
+// ---------------------------------------------------------------------------
+// Europa: calendario de la EGF (JSON)
+// ---------------------------------------------------------------------------
+const PAISES = {
+  ES: "España", DE: "Alemania", FR: "Francia", GB: "Reino Unido", IT: "Italia", PT: "Portugal", NL: "Países Bajos",
+  BE: "Bélgica", CH: "Suiza", AT: "Austria", CZ: "Chequia", SK: "Eslovaquia", PL: "Polonia", HU: "Hungría",
+  RO: "Rumanía", BG: "Bulgaria", RS: "Serbia", HR: "Croacia", SI: "Eslovenia", GR: "Grecia", TR: "Turquía",
+  UA: "Ucrania", DK: "Dinamarca", SE: "Suecia", NO: "Noruega", FI: "Finlandia", EE: "Estonia", LV: "Letonia",
+  LT: "Lituania", IE: "Irlanda", IL: "Israel", KZ: "Kazajistán", AM: "Armenia", BY: "Bielorrusia", Inet: "Online", INT: "Online",
+};
+
+function parseEGF(lista, hoy) {
+  const eventos = [];
+  for (const e of lista || []) {
+    if (!e || !e.start_date || !e.name) continue;
+    if (/camp/i.test(e.type || "")) continue;                 // campus de entrenamiento: no son torneos
+    if ((e.end_date || e.start_date) < hoy) continue;        // ya terminado
+    const pais = PAISES[e.country] || e.country || "";
+    eventos.push({
+      region: e.country === "ES" ? "espana" : "europa",
+      torneo: limpiar(e.name),
+      ronda: "",
+      jugadores: [],
+      fecha: e.start_date,
+      fecha_fin: e.end_date && e.end_date !== e.start_date ? e.end_date : null,
+      hora_utc: null,
+      lugar: [limpiar(e.city), pais].filter(Boolean).join(", "),
+      enlace: e.website_link || e.registration_link || "https://www.eurogofed.org/calendar/",
+      fuente: "egf",
+    });
+  }
+  return eventos;
+}
+
+// Calendario mundial de la EGF (HTML): torneos amateur internacionales
+function parseEGFMundial(html, hoy) {
+  const eventos = [];
+  const filas = String(html || "").split(/<tr[^>]*>/i).slice(1);
+  for (const f of filas) {
+    const celdas = Array.from(f.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)).map((m) => m[1]);
+    const texto = celdas.map(limpiar);
+    const fechas = texto.join(" ").match(/(\d{2})\.(\d{2})\.(\d{4})/g);
+    if (!fechas || celdas.length < 3) continue;
+    const iso = (d) => d.replace(/(\d{2})\.(\d{2})\.(\d{4})/, "$3-$2-$1");
+    const ini = iso(fechas[0]), fin = iso(fechas[1] || fechas[0]);
+    if (fin < hoy) continue;
+    const ultima = celdas[celdas.length - 1];
+    const enlace = (ultima.match(/href="([^"]+)"/) || [])[1] || "https://www.eurogofed.org/calendar/world.html";
+    const nombre = limpiar(ultima);
+    const lugar = texto.find((t) => /,/.test(t) && !/\d{2}\.\d{2}\.\d{4}/.test(t)) || "";
+    if (!nombre) continue;
+    eventos.push({
+      region: "mundial", torneo: nombre, ronda: "", jugadores: [], fecha: ini,
+      fecha_fin: fin !== ini ? fin : null, hora_utc: null, lugar, enlace, fuente: "egf",
+    });
+  }
+  return eventos;
+}
+
+// ---------------------------------------------------------------------------
+// Norteamérica: calendario de la AGA (ClubExpress)
+// ---------------------------------------------------------------------------
+const AGA = "https://usgo.org";
+
+// IDs de eventos que aparecen en una página del calendario
+function idsAGA(html) {
+  return Array.from(new Set(Array.from(String(html || "").matchAll(/item_id=(\d+)/g)).map((m) => m[1])));
+}
+
+// Solo torneos (no clases, reuniones, retransmisiones ni el "Self-Pair" mensual)
+function esTorneoAGA(titulo) {
+  if (/self-pair|board meeting|class|workshop|lesson|learn go|meetup|live ?stream|stream|lecture|teaching|social/i.test(titulo)) return false;
+  return /tournament|open|cup|championship|congress|series|league|qualif|proqual|redmond|cotsen|masters|torneo/i.test(titulo);
+}
+
+// Archivo .ics de un evento -> evento del calendario
+function parseVcalAGA(ics, id) {
+  const t = String(ics || "").replace(/\r?\n[ \t]/g, ""); // une líneas partidas
+  const campo = (k) => ((t.match(new RegExp("^" + k + "(?:;[^:]*)?:(.*)$", "m")) || [])[1] || "").trim();
+  const titulo = campo("SUMMARY").replace(/\\,/g, ",");
+  if (!titulo || !esTorneoAGA(titulo)) return null;
+  const ini = campo("DTSTART"), fin = campo("DTEND");
+  const aIso = (v) => {
+    const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);
+    if (!m) return null;
+    return { fecha: `${m[1]}-${m[2]}-${m[3]}`, utc: m[4] && m[7] ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z` : null };
+  };
+  const a = aIso(ini), b = aIso(fin);
+  if (!a) return null;
+  let fechaFin = b ? b.fecha : null;
+  if (b && b.utc) fechaFin = new Date(b.utc).toISOString().slice(0, 10);
+  return {
+    region: "norteamerica",
+    torneo: titulo,
+    ronda: "",
+    jugadores: [],
+    fecha: a.fecha, // con hora oficial, el navegador del lector la muestra en su zona horaria
+    fecha_fin: fechaFin && fechaFin !== a.fecha ? fechaFin : null,
+    hora_utc: a.utc,
+    lugar: campo("LOCATION").replace(/\\,/g, ",").replace(/\s+/g, " "),
+    enlace: `${AGA}/content.aspx?page_id=4002&club_id=454497&item_id=${id}`,
+    fuente: "aga",
+  };
+}
+
+if (typeof module !== "undefined") {
+  module.exports = {
+    limpiar, nombreJugador, traducirRonda, separarNombreK2ss, parseK2ssMes, jugadoresK2ss,
+    parseEGF, parseEGFMundial, idsAGA, esTorneoAGA, parseVcalAGA, K2SS, AGA,
+  };
+}

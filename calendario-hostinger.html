@@ -1,0 +1,179 @@
+<div class="cercado-cal" data-fuente="https://TU-USUARIO.github.io/calendario-go/torneos.json" data-dias="45"></div>
+<script>
+/* El Cercado · Calendario de torneos de Go.
+   Lee docs/torneos.json (publicado por GitHub Pages y actualizado cada día) y lo muestra
+   con la hora del lector. Opciones en el div de arriba:
+     data-fuente : dirección del archivo torneos.json
+     data-dias   : cuántos días se muestran de entrada (luego hay un botón "Ver más") */
+(function () {
+  var box = document.querySelector(".cercado-cal");
+  if (!box) return;
+  var FUENTE = box.getAttribute("data-fuente");
+  var DIAS = parseInt(box.getAttribute("data-dias"), 10) || 45;
+  var CACHE = "cercado-cal-v1";
+
+  var REGIONES = [
+    ["todos", "Todos"], ["japon", "Japón"], ["corea", "Corea"], ["china", "China"], ["taiwan", "Taiwán"],
+    ["mundial", "Mundial"], ["europa", "Europa"], ["espana", "España"], ["norteamerica", "Norteamérica"]
+  ];
+  var NOMBRE_REGION = {};
+  REGIONES.forEach(function (r) { NOMBRE_REGION[r[0]] = r[1]; });
+
+  var estado = { region: "todos", dias: DIAS, datos: null };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function hoyLocal() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function sumarDias(iso, n) {
+    var d = new Date(iso + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  // Fecha (y hora) de un evento en la zona horaria del lector
+  function fechaLocal(e) {
+    if (!e.hora_utc) return e.fecha; // sin hora oficial: el día del calendario del torneo
+    var d = new Date(e.hora_utc);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function textoDia(iso, hoy) {
+    if (iso === hoy) return "Hoy";
+    if (iso === sumarDias(hoy, 1)) return "Mañana";
+    var d = new Date(iso + "T12:00:00");
+    var t = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: iso.slice(0, 4) !== hoy.slice(0, 4) ? "numeric" : undefined });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function corto(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+  }
+  function hora(e) {
+    if (!e.hora_utc) return "";
+    return new Date(e.hora_utc).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  }
+
+  function cargar() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE) || "null");
+      if (c && c.f === FUENTE && Date.now() - c.t < 3600e3) return Promise.resolve(c.d);
+    } catch (e) {}
+    return fetch(FUENTE, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      try { localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), f: FUENTE, d: d })); } catch (e) {}
+      return d;
+    });
+  }
+
+  function tarjeta(e) {
+    var h = hora(e);
+    var partes = [];
+    if (e.ronda) partes.push('<span class="cc-ronda">' + esc(e.ronda) + "</span>");
+    if (e.jugadores && e.jugadores.length) {
+      var j = e.jugadores.length === 1 ? esc(e.jugadores[0]) + " vs por decidir" : e.jugadores.map(esc).join(" <i>vs</i> ");
+      partes.push('<span class="cc-jug">' + j + "</span>");
+    }
+    var meta = [];
+    if (h) meta.push('<b class="cc-hora">' + esc(h) + "</b>");
+    if (e.fecha_fin) meta.push("hasta el " + corto(e.fecha_fin));
+    if (e.lugar) meta.push(esc(e.lugar));
+    var nombre = e.enlace
+      ? '<a href="' + esc(e.enlace) + '" target="_blank" rel="noopener">' + esc(e.torneo) + "</a>"
+      : esc(e.torneo);
+    return '<li class="cc-ev">' +
+      '<span class="cc-reg cc-' + esc(e.region) + '">' + esc(NOMBRE_REGION[e.region] || e.region) + "</span>" +
+      '<div class="cc-cuerpo"><div class="cc-nom">' + nombre + "</div>" +
+      (partes.length ? '<div class="cc-det">' + partes.join(" · ") + "</div>" : "") +
+      (meta.length ? '<div class="cc-meta">' + meta.join(" · ") + "</div>" : "") +
+      "</div></li>";
+  }
+
+  function pintar() {
+    var d = estado.datos;
+    if (!d || !d.eventos) { box.innerHTML = '<p class="cc-aviso">No se ha podido cargar el calendario.</p>'; return; }
+    var hoy = hoyLocal();
+    var limite = sumarDias(hoy, estado.dias);
+    var presentes = {};
+    d.eventos.forEach(function (e) { presentes[e.region] = true; });
+
+    var lista = d.eventos.filter(function (e) {
+      var f = fechaLocal(e);
+      if ((e.fecha_fin || f) < hoy) return false;
+      return estado.region === "todos" || e.region === estado.region;
+    });
+    var enCurso = lista.filter(function (e) { return fechaLocal(e) < hoy; });
+    var proximos = lista.filter(function (e) { var f = fechaLocal(e); return f >= hoy && f <= limite; });
+    var quedan = lista.filter(function (e) { return fechaLocal(e) > limite; }).length;
+
+    var html = '<div class="cc-filtros">' + REGIONES.filter(function (r) { return r[0] === "todos" || presentes[r[0]]; }).map(function (r) {
+      return '<button type="button" data-r="' + r[0] + '"' + (estado.region === r[0] ? ' class="on"' : "") + ">" + r[1] + "</button>";
+    }).join("") + "</div>";
+
+    if (enCurso.length) {
+      html += '<h4 class="cc-dia">En curso</h4><ul class="cc-lista">' + enCurso.map(tarjeta).join("") + "</ul>";
+    }
+    var porDia = {};
+    proximos.forEach(function (e) { var f = fechaLocal(e); (porDia[f] = porDia[f] || []).push(e); });
+    Object.keys(porDia).sort().forEach(function (f) {
+      porDia[f].sort(function (a, b) { return (a.hora_utc || "").localeCompare(b.hora_utc || "") || a.torneo.localeCompare(b.torneo); });
+      html += '<h4 class="cc-dia">' + textoDia(f, hoy) + '</h4><ul class="cc-lista">' + porDia[f].map(tarjeta).join("") + "</ul>";
+    });
+    if (!enCurso.length && !proximos.length) html += '<p class="cc-aviso">No hay torneos en los próximos ' + estado.dias + " días.</p>";
+    if (quedan) html += '<button type="button" class="cc-mas">Ver más torneos (' + quedan + ")</button>";
+
+    var act = d.actualizado ? new Date(d.actualizado).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    html += '<p class="cc-pie">Las horas están en tu hora local' + (tz ? " (" + esc(tz) + ")" : "") +
+      "; cuando la fuente no publica hora, solo aparece la fecha. Fuentes: " +
+      (d.fuentes || []).filter(function (f) { return f.id !== "manual"; }).map(function (f) {
+        return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.nombre) + "</a>";
+      }).join(", ") + (act ? ". Actualizado el " + act + "." : ".") + "</p>";
+
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".cc-filtros button"), function (b) {
+      b.onclick = function () { estado.region = b.getAttribute("data-r"); estado.dias = DIAS; pintar(); };
+    });
+    var mas = box.querySelector(".cc-mas");
+    if (mas) mas.onclick = function () { estado.dias += 60; pintar(); };
+  }
+
+  // Estilos: blanco, negro y marrón de tablero; tipografía de la página
+  var fuente = "Georgia, serif";
+  try { fuente = getComputedStyle(window.parent.document.querySelector("p") || window.parent.document.body).fontFamily || fuente; } catch (e) {}
+  var css = document.createElement("style");
+  css.textContent =
+    ".cercado-cal{font-family:" + fuente + ";color:#111;padding:4px 2px 12px}" +
+    ".cercado-cal .cc-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}" +
+    ".cercado-cal .cc-filtros button{font:inherit;font-size:13px;border:1px solid #c8954f;background:#fff;color:#6b4423;border-radius:999px;padding:4px 11px;cursor:pointer}" +
+    ".cercado-cal .cc-filtros button.on{background:#111;border-color:#111;color:#fff}" +
+    ".cercado-cal .cc-dia{font-size:15px;margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid #c8954f;color:#111}" +
+    ".cercado-cal .cc-lista{list-style:none;margin:0;padding:0}" +
+    ".cercado-cal .cc-ev{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:6px 0;background:#fff;border:1px solid #e3cfa8;border-radius:6px}" +
+    ".cercado-cal .cc-reg{flex:none;width:96px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#8b5a2b;padding-top:3px}" +
+    ".cercado-cal .cc-cuerpo{flex:1;min-width:0}" +
+    ".cercado-cal .cc-nom{font-weight:700;font-size:15px}" +
+    ".cercado-cal .cc-nom a{color:#111;text-decoration:none;border-bottom:1px solid #c8954f}" +
+    ".cercado-cal .cc-nom a:hover{color:#8b5a2b}" +
+    ".cercado-cal .cc-det{font-size:14px;margin-top:2px}" +
+    ".cercado-cal .cc-jug i{color:#8b5a2b;font-style:normal;font-size:12px}" +
+    ".cercado-cal .cc-meta{font-size:12px;color:#7a6a58;margin-top:2px}" +
+    ".cercado-cal .cc-hora{color:#111}" +
+    ".cercado-cal .cc-mas{font:inherit;margin-top:12px;width:100%;padding:8px;border:1px solid #c8954f;background:#f7ecd9;color:#6b4423;border-radius:6px;cursor:pointer}" +
+    ".cercado-cal .cc-pie{font-size:11px;color:#7a6a58;margin-top:14px;line-height:1.4}" +
+    ".cercado-cal .cc-pie a{color:#8b5a2b}" +
+    ".cercado-cal .cc-aviso{font-size:14px;color:#7a6a58}" +
+    "@media (max-width:600px){.cercado-cal .cc-ev{flex-direction:column;gap:2px}.cercado-cal .cc-reg{width:auto}}";
+  document.head.appendChild(css);
+
+  box.innerHTML = '<p class="cc-aviso">Cargando torneos…</p>';
+  cargar().then(function (d) { estado.datos = d; pintar(); }).catch(function () {
+    box.innerHTML = '<p class="cc-aviso">No se ha podido cargar el calendario ahora mismo.</p>';
+  });
+})();
+</script>
