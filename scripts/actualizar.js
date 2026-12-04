@@ -44,7 +44,9 @@ function leerJSON(ruta, defecto) {
 async function asia(hoy) {
   const eventos = [];
   const d = new Date(hoy + "T00:00:00Z");
-  for (let i = 0; i < MESES_ASIA; i++) {
+  // Se empieza en el mes anterior: así se conocen las copas mundiales en curso aunque su
+  // próxima fase aún no esté en el calendario mensual
+  for (let i = -1; i < MESES_ASIA; i++) {
     const f = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + i, 1));
     const url = `${P.K2SS}/json/schedules/${f.getUTCFullYear()}/${String(f.getUTCMonth() + 1).padStart(2, "0")}.json`;
     const lista = await pedir(url, "json");
@@ -53,20 +55,33 @@ async function asia(hoy) {
   }
   const futuros = eventos.filter((e) => (e.fecha_fin || e.fecha) >= hoy);
 
-  // Jugadores: se leen las fichas de los torneos con partidas por el título o copas por eliminación
+  // Jugadores: se leen las fichas de los torneos con partidas por el título, finales o copas por eliminación
   const fichas = new Map();
+  const ficha = async (ruta) => {
+    if (!fichas.has(ruta)) { fichas.set(ruta, await pedir(P.K2SS + ruta)); await dormir(PAUSA_MS); }
+    return fichas.get(ruta);
+  };
   for (const e of futuros) {
     if (!e._ficha) continue;
     if (!/title match|final|cup \d+(st|nd|rd|th) round|nongshim/i.test(e._original)) continue;
-    if (!fichas.has(e._ficha)) {
-      fichas.set(e._ficha, await pedir(P.K2SS + e._ficha));
-      await dormir(PAUSA_MS);
-    }
-    const r = P.jugadoresK2ss(fichas.get(e._ficha), e);
+    const r = P.jugadoresK2ss(await ficha(e._ficha), e);
     e.jugadores = r.jugadores;
     if (r.lugar) e.lugar = r.lugar;
   }
-  console.log(`Asia: ${futuros.length} eventos (${fichas.size} fichas leídas)`);
+
+  // Lo que anuncian las fichas de todos los torneos y aún no está en el calendario mensual:
+  // fases de copas (p. ej. la 3.ª fase de la Nongshim Cup), partidas por el título y partidas de finales
+  const torneos = new Map();
+  for (const e of eventos) if (e._ficha && !torneos.has(e._ficha)) torneos.set(e._ficha, e);
+  let fases = 0;
+  for (const [ruta, base] of torneos) {
+    for (const f of P.futurosK2ss(await ficha(ruta), base, hoy)) {
+      const fin = f.fecha_fin || f.fecha;
+      const yaEsta = futuros.some((e) => e._ficha === ruta && (f._fase ? e.fecha >= f.fecha && e.fecha <= fin : e.fecha === f.fecha));
+      if (!yaEsta) { futuros.push(f); fases++; }
+    }
+  }
+  console.log(`Asia: ${futuros.length} eventos (${fichas.size} fichas leídas; ${fases} partidas o fases futuras añadidas desde las fichas)`);
   return futuros;
 }
 
