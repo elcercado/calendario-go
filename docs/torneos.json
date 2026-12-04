@@ -1,0 +1,529 @@
+{
+ "actualizado": "2026-12-04T12:50:59.276Z",
+ "fuentes": [
+  {
+   "id": "k2ss",
+   "nombre": "Go to Everyone!",
+   "url": "https://gotoeveryone.k2ss.info/schedules/"
+  },
+  {
+   "id": "egf",
+   "nombre": "European Go Federation",
+   "url": "https://www.eurogofed.org/calendar/"
+  },
+  {
+   "id": "aga",
+   "nombre": "American Go Association",
+   "url": "https://www.usgo.org/content.aspx?page_id=4001&club_id=454497"
+  },
+  {
+   "id": "manual",
+   "nombre": "El Cercado",
+   "url": "https://elcercado.es"
+  }
+ ],
+ "eventos": [
+  {
+   "region": "europa",
+   "torneo": "2nd Speed Go Championship by Factorio",
+   "fecha": "2026-11-01",
+   "fecha_fin": "2027-02-21",
+   "lugar": "online-go, Online",
+   "enlace": "https://speedgochampionship.com/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Israeli Go Championship 2026",
+   "fecha": "2026-12-03",
+   "fecha_fin": "2026-12-05",
+   "lugar": "Rehovot, Israel",
+   "enlace": "https://igo.org.il/israeli-go-championship-2026/",
+   "fuente": "egf"
+  },
+  {
+   "region": "china",
+   "torneo": "GBA Cup Chinese Weiqi Master Championship",
+   "ronda": "2.ª ronda",
+   "fecha": "2026-12-04",
+   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "japon",
+   "torneo": "Oza",
+   "ronda": "Final por el título, partida 4",
+   "jugadores": [
+    "Ichiriki Ryo",
+    "Fukuoka Kotaro"
+   ],
+   "fecha": "2026-12-04",
+   "lugar": "Kobe, Hyogo",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/oza/74/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "2.ª ronda",
+   "fecha": "2026-12-04",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "43. Braunschweiger Niko-Turnier",
+   "fecha": "2026-12-05",
+   "fecha_fin": "2026-12-06",
+   "lugar": "Braunschweig, Alemania",
+   "enlace": "https://www.braunschweig-go.de/index.php?id=182",
+   "fuente": "egf"
+  },
+  {
+   "region": "china",
+   "torneo": "GBA Cup Chinese Weiqi Master Championship",
+   "ronda": "3.ª ronda",
+   "fecha": "2026-12-05",
+   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "PPiK - Grand Prix - Żołędowo 2026",
+   "fecha": "2026-12-05",
+   "fecha_fin": "2026-12-06",
+   "lugar": "Żołędowo (Bydgoszcz), Polonia",
+   "enlace": "https://roundsboard.com/tournaments/ppik-gp-2026/",
+   "fuente": "egf"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "3.ª ronda",
+   "fecha": "2026-12-05",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "china",
+   "torneo": "GBA Cup Chinese Weiqi Master Championship",
+   "ronda": "Semifinales",
+   "fecha": "2026-12-06",
+   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "Semifinales",
+   "fecha": "2026-12-06",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "china",
+   "torneo": "GBA Cup Chinese Weiqi Master Championship",
+   "ronda": "Final",
+   "fecha": "2026-12-07",
+   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "taiwan",
+   "torneo": "Guishou",
+   "ronda": "Final por el título, partida 3",
+   "jugadores": [
+    "Xu Haohong",
+    "Lai Junfu"
+   ],
+   "fecha": "2026-12-07",
+   "enlace": "https://gotoeveryone.k2ss.info/news/tw/go/22/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "taiwan",
+   "torneo": "Qiwang",
+   "ronda": "Final por el título, partida 4",
+   "jugadores": [
+    "Xu Haohong",
+    "Lai Junfu"
+   ],
+   "fecha": "2026-12-08",
+   "enlace": "https://gotoeveryone.k2ss.info/news/tw/qw/19/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "japon",
+   "torneo": "Tengen",
+   "ronda": "Final por el título, partida 4",
+   "jugadores": [
+    "Ichiriki Ryo",
+    "Iyama Yuta"
+   ],
+   "fecha": "2026-12-08",
+   "lugar": "Sumoto, Hyogo",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/tengen/52/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "Final, partida 1",
+   "fecha": "2026-12-08",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "taiwan",
+   "torneo": "Longxing",
+   "ronda": "Final",
+   "jugadores": [
+    "Lu Yichuan",
+    "Chen Qirui"
+   ],
+   "fecha": "2026-12-09",
+   "enlace": "https://gotoeveryone.k2ss.info/news/tw/longxing/2/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "Final, partida 2",
+   "fecha": "2026-12-09",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "taiwan",
+   "torneo": "Qiwang",
+   "ronda": "Final por el título, partida 5",
+   "jugadores": [
+    "Xu Haohong",
+    "Lai Junfu"
+   ],
+   "fecha": "2026-12-10",
+   "enlace": "https://gotoeveryone.k2ss.info/news/tw/qw/19/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Wu Qingyuan Cup",
+   "ronda": "Final, partida 3",
+   "fecha": "2026-12-10",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "japon",
+   "torneo": "Oza",
+   "ronda": "Final por el título, partida 5",
+   "jugadores": [
+    "Ichiriki Ryo",
+    "Fukuoka Kotaro"
+   ],
+   "fecha": "2026-12-11",
+   "lugar": "Kofu, Yamanashi",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/oza/74/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "10th Velika Gorica City Go Tournament",
+   "fecha": "2026-12-12",
+   "fecha_fin": "2026-12-13",
+   "lugar": "Velika Gorica, Croacia",
+   "enlace": "https://gkvg.hr/",
+   "fuente": "egf"
+  },
+  {
+   "region": "corea",
+   "torneo": "Women's Kuksu",
+   "ronda": "Final, partida 1",
+   "jugadores": [
+    "Kim Eunji",
+    "Choi Jung"
+   ],
+   "fecha": "2026-12-14",
+   "enlace": "https://gotoeveryone.k2ss.info/news/kr/fk/31/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "japon",
+   "torneo": "Tengen",
+   "ronda": "Final por el título, partida 5",
+   "jugadores": [
+    "Ichiriki Ryo",
+    "Iyama Yuta"
+   ],
+   "fecha": "2026-12-15",
+   "lugar": "Tokushima, Tokushima",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/tengen/52/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "corea",
+   "torneo": "Women's Kuksu",
+   "ronda": "Final, partida 2",
+   "jugadores": [
+    "Kim Eunji",
+    "Choi Jung"
+   ],
+   "fecha": "2026-12-15",
+   "enlace": "https://gotoeveryone.k2ss.info/news/kr/fk/31/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "corea",
+   "torneo": "Women's Kuksu",
+   "ronda": "Final, partida 3",
+   "jugadores": [
+    "Kim Eunji",
+    "Choi Jung"
+   ],
+   "fecha": "2026-12-16",
+   "enlace": "https://gotoeveryone.k2ss.info/news/kr/fk/31/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "Winter Solstice 2026",
+   "fecha": "2026-12-18",
+   "fecha_fin": "2026-12-19",
+   "lugar": "Bratislava, Eslovaquia",
+   "enlace": "https://sago.sk/tournament/369",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "4. DSK Cup 2026",
+   "fecha": "2026-12-19",
+   "lugar": "Muelheim an der Ruhr, Alemania",
+   "enlace": "https://www.solarsiedlung.org/dsk/index.html",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "52nd London Open Go Tournament",
+   "fecha": "2026-12-28",
+   "fecha_fin": "2026-12-31",
+   "lugar": "London, UK",
+   "enlace": "https://gocentre.londongo.club/logc-52",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "31rst Orsay Tournament",
+   "fecha": "2027-01-02",
+   "fecha_fin": "2027-01-03",
+   "lugar": "Orsay, Francia",
+   "enlace": "https://orsay.jeudego.org/",
+   "fuente": "egf"
+  },
+  {
+   "region": "japon",
+   "torneo": "Kisei",
+   "ronda": "Final por el título, partida 1",
+   "jugadores": [
+    "Shibano Toramaru",
+    "Ichiriki Ryo"
+   ],
+   "fecha": "2027-01-13",
+   "fecha_fin": "2027-01-14",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/kisei/51/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "33rd Olomouc International Go Tournament",
+   "fecha": "2027-01-16",
+   "fecha_fin": "2027-01-17",
+   "lugar": "Olomouc, Chequia",
+   "enlace": "https://goweb.cz/kalendar-akci/",
+   "fuente": "egf"
+  },
+  {
+   "region": "japon",
+   "torneo": "Kisei",
+   "ronda": "Final por el título, partida 2",
+   "jugadores": [
+    "Shibano Toramaru",
+    "Ichiriki Ryo"
+   ],
+   "fecha": "2027-01-22",
+   "fecha_fin": "2027-01-23",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/kisei/51/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "europa",
+   "torneo": "TIGGRE Ellie Cup 2027",
+   "fecha": "2027-01-23",
+   "fecha_fin": "2027-01-24",
+   "lugar": "Grenoble, Francia",
+   "enlace": "https://tiggre-elliecup.jeudego.org/en/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Grand Prix Finale 2026",
+   "fecha": "2027-01-28",
+   "fecha_fin": "2027-01-31",
+   "lugar": "Vienna, Austria",
+   "enlace": "https://www.eurogofed.org/grand-prix-finale-2026/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "27. Erdinger Go-Turnier",
+   "fecha": "2027-01-30",
+   "fecha_fin": "2027-01-31",
+   "lugar": "Erding, Alemania",
+   "enlace": "https://www.go-erding.de/erdinger-go-turnier",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Lanke Cup Vienna Open 2027",
+   "fecha": "2027-01-30",
+   "fecha_fin": "2027-01-31",
+   "lugar": "Vienna, Austria",
+   "enlace": "https://go7.at/lanke-cup-vienna-open-2027/",
+   "fuente": "egf"
+  },
+  {
+   "region": "espana",
+   "torneo": "XLIV TORNEO DE GO DE BARCELONA GO SEIGEN TOURNAMENT",
+   "fecha": "2027-02-20",
+   "fecha_fin": "2027-02-21",
+   "lugar": "Mollet del Vallès, España",
+   "enlace": "https://bcngotournament.blogspot.com/p/2027-barcelona-go-tournament-en.html",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "9th EGF Professional Qualification",
+   "fecha": "2027-02-24",
+   "fecha_fin": "2027-02-28",
+   "lugar": "Vienna, Austria",
+   "enlace": "https://www.eurogofed.org/egf-professional-qualification-2027/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Championships for Seniors OPEN Slovakia",
+   "fecha": "2027-02-26",
+   "fecha_fin": "2027-02-28",
+   "lugar": "Turčianske Teplice, Eslovaquia",
+   "enlace": "https://www.sago.sk/tournament/372",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "5th Sokolov go tournament",
+   "fecha": "2027-02-27",
+   "fecha_fin": "2027-02-28",
+   "lugar": "Sokolov, Chequia",
+   "enlace": "https://sokogo.cz/en/rules/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Ch'ti Tournament",
+   "fecha": "2027-03-13",
+   "fecha_fin": "2027-03-14",
+   "lugar": "Lille, Francia",
+   "enlace": "https://lillego.jeudego.org/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Sofia Open 2027",
+   "fecha": "2027-03-13",
+   "fecha_fin": "2027-03-14",
+   "lugar": "Sofia, Bulgaria",
+   "enlace": "https://bga.bg/tournaments/2nd-sofia-go-open",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "32nd European Youth Go Championships",
+   "fecha": "2027-03-18",
+   "fecha_fin": "2027-03-22",
+   "lugar": "Belgrade, Serbia",
+   "enlace": "https://eygc27.goss.rs/en/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "4. Frühlingsbanger",
+   "fecha": "2027-03-20",
+   "fecha_fin": "2027-03-21",
+   "lugar": "Frankfurt, Alemania",
+   "enlace": "https://frankfurter-fruehlingsbanger.jimdosite.com/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "NIŠOPEN 2027",
+   "fecha": "2027-04-09",
+   "fecha_fin": "2027-04-11",
+   "lugar": "Niš, Serbia",
+   "enlace": "https://progo.org.rs/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Slovenian Open",
+   "fecha": "2027-04-16",
+   "fecha_fin": "2027-04-18",
+   "lugar": "Bled, Eslovenia",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Hoshi Go Club Tournament",
+   "fecha": "2027-05-15",
+   "fecha_fin": "2027-05-16",
+   "lugar": "Brussels, Bélgica",
+   "enlace": "https://hoshigoclub.be/tournoi.html",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "15th Strasbourg international tournament",
+   "fecha": "2027-05-29",
+   "fecha_fin": "2027-05-30",
+   "lugar": "Strasbourg, Francia",
+   "enlace": "https://tournoi.gostrasbourg.fr/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Dream Primer Cup",
+   "fecha": "2027-06-26",
+   "fecha_fin": "2027-06-27",
+   "lugar": "Bucharest, Rumanía",
+   "enlace": "https://dreamprimercup.netlify.app/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "11. TipTap Frankfurt",
+   "fecha": "2027-09-25",
+   "fecha_fin": "2027-09-26",
+   "lugar": "Frankfurt, Alemania",
+   "enlace": "https://tiptapfrankfurt.jimdofree.com/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "26th International Istanbul Go Tournament",
+   "fecha": "2027-10-09",
+   "fecha_fin": "2027-10-10",
+   "lugar": "Istanbul, Turquía",
+   "enlace": "https://www.istanbulgo.org/en/tournaments/26th-international-istanbul-go-tournament/",
+   "fuente": "egf"
+  }
+ ]
+}
