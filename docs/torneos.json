@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T12:50:59.276Z",
+ "actualizado": "2026-12-04T13:10:43.742Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -71,6 +71,13 @@
    "fuente": "k2ss"
   },
   {
+   "region": "norteamerica",
+   "torneo": "2026 New York Monthly Series - December",
+   "fecha": "2026-12-05",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3105471",
+   "fuente": "aga"
+  },
+  {
    "region": "europa",
    "torneo": "43. Braunschweiger Niko-Turnier",
    "fecha": "2026-12-05",
@@ -97,12 +104,26 @@
    "fuente": "egf"
   },
   {
+   "region": "norteamerica",
+   "torneo": "The Connecticut 2026 Go Open and State Championship",
+   "fecha": "2026-12-05",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3135166",
+   "fuente": "aga"
+  },
+  {
    "region": "mundial",
    "torneo": "Wu Qingyuan Cup",
    "ronda": "3.ª ronda",
    "fecha": "2026-12-05",
    "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
    "fuente": "k2ss"
+  },
+  {
+   "region": "norteamerica",
+   "torneo": "1st Austin Great Wall Go Tournament",
+   "fecha": "2026-12-06",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3085115",
+   "fuente": "aga"
   },
   {
    "region": "china",
@@ -302,6 +323,13 @@
    "fuente": "egf"
   },
   {
+   "region": "norteamerica",
+   "torneo": "2026 Boxing Day Go Tournament",
+   "fecha": "2026-12-26",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3149088",
+   "fuente": "aga"
+  },
+  {
    "region": "europa",
    "torneo": "52nd London Open Go Tournament",
    "fecha": "2026-12-28",
@@ -353,6 +381,13 @@
    "fecha_fin": "2027-01-23",
    "enlace": "https://gotoeveryone.k2ss.info/news/jp/kisei/51/",
    "fuente": "k2ss"
+  },
+  {
+   "region": "norteamerica",
+   "torneo": "Colorado 2027 Winter Go Tournament",
+   "fecha": "2027-01-23",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3119154",
+   "fuente": "aga"
   },
   {
    "region": "europa",
