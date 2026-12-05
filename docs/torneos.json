@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T13:18:20.980Z",
+ "actualizado": "2026-12-05T06:07:36.243Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -40,35 +40,6 @@
    "lugar": "Rehovot, Israel",
    "enlace": "https://igo.org.il/israeli-go-championship-2026/",
    "fuente": "egf"
-  },
-  {
-   "region": "china",
-   "torneo": "GBA Cup Chinese Weiqi Master Championship",
-   "ronda": "2.ª ronda",
-   "fecha": "2026-12-04",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "japon",
-   "torneo": "Oza",
-   "ronda": "Final por el título, partida 4",
-   "jugadores": [
-    "Ichiriki Ryo",
-    "Fukuoka Kotaro"
-   ],
-   "fecha": "2026-12-04",
-   "lugar": "Kobe, Hyogo",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/oza/74/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Wu Qingyuan Cup",
-   "ronda": "2.ª ronda",
-   "fecha": "2026-12-04",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
-   "fuente": "k2ss"
   },
   {
    "region": "norteamerica",
