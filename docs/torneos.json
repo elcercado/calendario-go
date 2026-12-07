@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T06:04:37.732Z",
+ "actualizado": "2026-12-07T06:24:01.834Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,47 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "europa",
-   "torneo": "43. Braunschweiger Niko-Turnier",
-   "fecha": "2026-12-05",
-   "fecha_fin": "2026-12-06",
-   "lugar": "Braunschweig, Alemania",
-   "enlace": "https://www.braunschweig-go.de/index.php?id=182",
-   "fuente": "egf"
-  },
-  {
-   "region": "europa",
-   "torneo": "PPiK - Grand Prix - Żołędowo 2026",
-   "fecha": "2026-12-05",
-   "fecha_fin": "2026-12-06",
-   "lugar": "Żołędowo (Bydgoszcz), Polonia",
-   "enlace": "https://roundsboard.com/tournaments/ppik-gp-2026/",
-   "fuente": "egf"
-  },
-  {
-   "region": "norteamerica",
-   "torneo": "1st Austin Great Wall Go Tournament",
-   "fecha": "2026-12-06",
-   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3085115",
-   "fuente": "aga"
-  },
-  {
-   "region": "china",
-   "torneo": "GBA Cup Chinese Weiqi Master Championship",
-   "ronda": "Semifinales",
-   "fecha": "2026-12-06",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Wu Qingyuan Cup",
-   "ronda": "Semifinales",
-   "fecha": "2026-12-06",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
-   "fuente": "k2ss"
   },
   {
    "region": "china",
