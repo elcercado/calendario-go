@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T06:24:01.834Z",
+ "actualizado": "2026-12-08T06:09:25.577Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -33,26 +33,6 @@
    "fuente": "egf"
   },
   {
-   "region": "china",
-   "torneo": "GBA Cup Chinese Weiqi Master Championship",
-   "ronda": "Final",
-   "fecha": "2026-12-07",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/gba/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "taiwan",
-   "torneo": "Guishou",
-   "ronda": "Final por el título, partida 3",
-   "jugadores": [
-    "Xu Haohong",
-    "Lai Junfu"
-   ],
-   "fecha": "2026-12-07",
-   "enlace": "https://gotoeveryone.k2ss.info/news/tw/go/22/",
-   "fuente": "k2ss"
-  },
-  {
    "region": "taiwan",
    "torneo": "Qiwang",
    "ronda": "Final por el título, partida 4",
@@ -81,8 +61,20 @@
    "region": "mundial",
    "torneo": "Wu Qingyuan Cup",
    "ronda": "Final, partida 1",
+   "jugadores": [
+    "Zhou Hongyu",
+    "Yu Zhiying"
+   ],
    "fecha": "2026-12-08",
    "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Chunlan Cup",
+   "ronda": "3.ª ronda",
+   "fecha": "2026-12-09",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/cl/16/",
    "fuente": "k2ss"
   },
   {
@@ -101,6 +93,10 @@
    "region": "mundial",
    "torneo": "Wu Qingyuan Cup",
    "ronda": "Final, partida 2",
+   "jugadores": [
+    "Zhou Hongyu",
+    "Yu Zhiying"
+   ],
    "fecha": "2026-12-09",
    "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
    "fuente": "k2ss"
@@ -121,8 +117,20 @@
    "region": "mundial",
    "torneo": "Wu Qingyuan Cup",
    "ronda": "Final, partida 3",
+   "jugadores": [
+    "Zhou Hongyu",
+    "Yu Zhiying"
+   ],
    "fecha": "2026-12-10",
    "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "Chunlan Cup",
+   "ronda": "Semifinales",
+   "fecha": "2026-12-11",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/cl/16/",
    "fuente": "k2ss"
   },
   {
@@ -206,12 +214,46 @@
    "fuente": "egf"
   },
   {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "1.ª ronda",
+   "fecha": "2026-12-18",
+   "fecha_fin": "2026-12-19",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
+  },
+  {
    "region": "europa",
    "torneo": "4. DSK Cup 2026",
    "fecha": "2026-12-19",
    "lugar": "Muelheim an der Ruhr, Alemania",
    "enlace": "https://www.solarsiedlung.org/dsk/index.html",
    "fuente": "egf"
+  },
+  {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "2.ª ronda",
+   "fecha": "2026-12-20",
+   "fecha_fin": "2026-12-21",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "3.ª ronda",
+   "fecha": "2026-12-22",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "Semifinales",
+   "fecha": "2026-12-23",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
   },
   {
    "region": "norteamerica",
@@ -259,6 +301,19 @@
    "lugar": "Olomouc, Chequia",
    "enlace": "https://goweb.cz/kalendar-akci/",
    "fuente": "egf"
+  },
+  {
+   "region": "japon",
+   "torneo": "Kansai-Kiin 1st place",
+   "ronda": "Final por el título, partida 1",
+   "jugadores": [
+    "Yu Zhengqi",
+    "Sada Atsushi"
+   ],
+   "fecha": "2027-01-18",
+   "lugar": "Chuo, Osaka",
+   "enlace": "https://gotoeveryone.k2ss.info/news/jp/kansai/70/",
+   "fuente": "k2ss"
   },
   {
    "region": "japon",
