@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T06:09:25.577Z",
+ "actualizado": "2026-12-09T06:49:35.575Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,43 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "taiwan",
-   "torneo": "Qiwang",
-   "ronda": "Final por el título, partida 4",
-   "jugadores": [
-    "Xu Haohong",
-    "Lai Junfu"
-   ],
-   "fecha": "2026-12-08",
-   "enlace": "https://gotoeveryone.k2ss.info/news/tw/qw/19/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "japon",
-   "torneo": "Tengen",
-   "ronda": "Final por el título, partida 4",
-   "jugadores": [
-    "Ichiriki Ryo",
-    "Iyama Yuta"
-   ],
-   "fecha": "2026-12-08",
-   "lugar": "Sumoto, Hyogo",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/tengen/52/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Wu Qingyuan Cup",
-   "ronda": "Final, partida 1",
-   "jugadores": [
-    "Zhou Hongyu",
-    "Yu Zhiying"
-   ],
-   "fecha": "2026-12-08",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
-   "fuente": "k2ss"
   },
   {
    "region": "mundial",
@@ -352,6 +315,14 @@
    "lugar": "Vienna, Austria",
    "enlace": "https://www.eurogofed.org/grand-prix-finale-2026/",
    "fuente": "egf"
+  },
+  {
+   "region": "norteamerica",
+   "torneo": "2027 Massachusetts State Championship",
+   "fecha": "2027-01-30",
+   "fecha_fin": "2027-01-31",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3159388",
+   "fuente": "aga"
   },
   {
    "region": "europa",
