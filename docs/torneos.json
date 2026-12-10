@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T06:49:35.575Z",
+ "actualizado": "2026-12-10T06:55:02.563Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,38 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Chunlan Cup",
-   "ronda": "3.ª ronda",
-   "fecha": "2026-12-09",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/cl/16/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "taiwan",
-   "torneo": "Longxing",
-   "ronda": "Final",
-   "jugadores": [
-    "Lu Yichuan",
-    "Chen Qirui"
-   ],
-   "fecha": "2026-12-09",
-   "enlace": "https://gotoeveryone.k2ss.info/news/tw/longxing/2/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Wu Qingyuan Cup",
-   "ronda": "Final, partida 2",
-   "jugadores": [
-    "Zhou Hongyu",
-    "Yu Zhiying"
-   ],
-   "fecha": "2026-12-09",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
-   "fuente": "k2ss"
   },
   {
    "region": "taiwan",
@@ -340,6 +308,15 @@
    "fecha_fin": "2027-01-31",
    "lugar": "Vienna, Austria",
    "enlace": "https://go7.at/lanke-cup-vienna-open-2027/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "21st International Go Tournament in Blansko",
+   "fecha": "2027-02-13",
+   "fecha_fin": "2027-02-14",
+   "lugar": "Blansko, Chequia",
+   "enlace": "https://goweb.cz/wp-content/uploads/2026/11/TurnajGoBlansko2027EN-1.pdf",
    "fuente": "egf"
   },
   {
