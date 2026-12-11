@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T06:55:02.563Z",
+ "actualizado": "2026-12-11T06:46:01.370Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,30 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "taiwan",
-   "torneo": "Qiwang",
-   "ronda": "Final por el título, partida 5",
-   "jugadores": [
-    "Xu Haohong",
-    "Lai Junfu"
-   ],
-   "fecha": "2026-12-10",
-   "enlace": "https://gotoeveryone.k2ss.info/news/tw/qw/19/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Wu Qingyuan Cup",
-   "ronda": "Final, partida 3",
-   "jugadores": [
-    "Zhou Hongyu",
-    "Yu Zhiying"
-   ],
-   "fecha": "2026-12-10",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/wc/9/",
-   "fuente": "k2ss"
   },
   {
    "region": "mundial",
@@ -417,6 +393,15 @@
    "fecha_fin": "2027-04-18",
    "lugar": "Bled, Eslovenia",
    "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "European Pair Go Championship 2027",
+   "fecha": "2027-04-23",
+   "fecha_fin": "2027-04-25",
+   "lugar": "Ölüdeniz (Fethiye), Turquía",
+   "enlace": "https://www.tgod.org.tr/en/epgc2027/",
    "fuente": "egf"
   },
   {
