@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T06:46:01.370Z",
+ "actualizado": "2026-12-12T06:38:06.900Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,27 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "mundial",
-   "torneo": "Chunlan Cup",
-   "ronda": "Semifinales",
-   "fecha": "2026-12-11",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/cl/16/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "japon",
-   "torneo": "Oza",
-   "ronda": "Final por el título, partida 5",
-   "jugadores": [
-    "Ichiriki Ryo",
-    "Fukuoka Kotaro"
-   ],
-   "fecha": "2026-12-11",
-   "lugar": "Kofu, Yamanashi",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/oza/74/",
-   "fuente": "k2ss"
   },
   {
    "region": "europa",
@@ -237,6 +216,14 @@
   },
   {
    "region": "norteamerica",
+   "torneo": "2027 Legends Cup NA Senior Tournament",
+   "fecha": "2027-01-23",
+   "fecha_fin": "2027-01-24",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3162147",
+   "fuente": "aga"
+  },
+  {
+   "region": "norteamerica",
    "torneo": "Colorado 2027 Winter Go Tournament",
    "fecha": "2027-01-23",
    "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3119154",
@@ -379,6 +366,24 @@
   },
   {
    "region": "europa",
+   "torneo": "Paris International Tournament",
+   "fecha": "2027-03-27",
+   "fecha_fin": "2027-03-29",
+   "lugar": "Charenton-le-Pont, Francia",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "espana",
+   "torneo": "XXVIII Madrid Open",
+   "fecha": "2027-04-03",
+   "fecha_fin": "2027-04-04",
+   "lugar": "Madrid, España",
+   "enlace": "https://clubgomadrid.org/actividades/eventos/madrid-open-2027?hl=en#overview",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
    "torneo": "NIŠOPEN 2027",
    "fecha": "2027-04-09",
    "fecha_fin": "2027-04-11",
@@ -406,6 +411,24 @@
   },
   {
    "region": "europa",
+   "torneo": "Prague International Go Tournament - Old Hunter's Cup",
+   "fecha": "2027-04-30",
+   "fecha_fin": "2027-05-02",
+   "lugar": "Prague, Chequia",
+   "enlace": "https://www.prague-go-tournament.cz/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Dutch Open 2027",
+   "fecha": "2027-05-07",
+   "fecha_fin": "2027-05-09",
+   "lugar": "Amsterdam, Países Bajos",
+   "enlace": "https://www.gobond.nl/index.php?page=414&sid=2",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
    "torneo": "Hoshi Go Club Tournament",
    "fecha": "2027-05-15",
    "fecha_fin": "2027-05-16",
@@ -424,11 +447,56 @@
   },
   {
    "region": "europa",
+   "torneo": "Stones in Pisek | Kameny v Písku",
+   "fecha": "2027-06-05",
+   "fecha_fin": "2027-06-06",
+   "lugar": "Pisek, Chequia",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
    "torneo": "Dream Primer Cup",
    "fecha": "2027-06-26",
    "fecha_fin": "2027-06-27",
    "lugar": "Bucharest, Rumanía",
    "enlace": "https://dreamprimercup.netlify.app/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Moyo Open - Radek Nechanicky Memorial",
+   "fecha": "2027-07-17",
+   "fecha_fin": "2027-07-18",
+   "lugar": "Pardubice, Chequia",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Pandanet Go European Team Championship | Finals",
+   "fecha": "2027-07-23",
+   "fecha_fin": "2027-07-24",
+   "lugar": "Den Bosch, Países Bajos",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "69th European Go Congress",
+   "fecha": "2027-07-24",
+   "fecha_fin": "2027-08-07",
+   "lugar": "Den Bosch, Países Bajos",
+   "enlace": "https://www.egc2027.nl/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "European Championship",
+   "fecha": "2027-07-25",
+   "fecha_fin": "2027-08-01",
+   "lugar": "Den Bosch, Países Bajos",
+   "enlace": "https://www.eurogofed.org/calendar/",
    "fuente": "egf"
   },
   {
@@ -447,6 +515,33 @@
    "fecha_fin": "2027-10-10",
    "lugar": "Istanbul, Turquía",
    "enlace": "https://www.istanbulgo.org/en/tournaments/26th-international-istanbul-go-tournament/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Austrian Open",
+   "fecha": "2027-10-23",
+   "fecha_fin": "2027-10-24",
+   "lugar": "Wiener Neustadt, Austria",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Hungarian Open",
+   "fecha": "2027-11-20",
+   "fecha_fin": "2027-11-21",
+   "lugar": "Budapest, Hungría",
+   "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "11th Velika Gorica City Day Go Tournament",
+   "fecha": "2027-12-11",
+   "fecha_fin": "2027-12-12",
+   "lugar": "Velika Gorica, Croacia",
+   "enlace": "https://www.eurogofed.org/calendar/",
    "fuente": "egf"
   }
  ]
