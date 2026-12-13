@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T06:38:06.900Z",
+ "actualizado": "2026-12-13T07:09:57.484Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -187,6 +187,13 @@
    "lugar": "Olomouc, Chequia",
    "enlace": "https://goweb.cz/kalendar-akci/",
    "fuente": "egf"
+  },
+  {
+   "region": "norteamerica",
+   "torneo": "Northern California Ing Cup",
+   "fecha": "2027-01-16",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3162914",
+   "fuente": "aga"
   },
   {
    "region": "japon",
@@ -405,7 +412,7 @@
    "torneo": "European Pair Go Championship 2027",
    "fecha": "2027-04-23",
    "fecha_fin": "2027-04-25",
-   "lugar": "Ölüdeniz (Fethiye), Turquía",
+   "lugar": "Ölüdeniz, Fethiye, Turquía",
    "enlace": "https://www.tgod.org.tr/en/epgc2027/",
    "fuente": "egf"
   },
