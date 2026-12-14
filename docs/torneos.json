@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-13T07:09:57.484Z",
+ "actualizado": "2026-12-14T07:10:42.185Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -30,15 +30,6 @@
    "fecha_fin": "2027-02-21",
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
-   "fuente": "egf"
-  },
-  {
-   "region": "europa",
-   "torneo": "10th Velika Gorica City Go Tournament",
-   "fecha": "2026-12-12",
-   "fecha_fin": "2026-12-13",
-   "lugar": "Velika Gorica, Croacia",
-   "enlace": "https://gkvg.hr/",
    "fuente": "egf"
   },
   {
