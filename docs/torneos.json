@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T06:46:19.953Z",
+ "actualizado": "2026-12-16T05:48:54.537Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,31 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "japon",
-   "torneo": "Tengen",
-   "ronda": "Final por el título, partida 5",
-   "jugadores": [
-    "Ichiriki Ryo",
-    "Iyama Yuta"
-   ],
-   "fecha": "2026-12-15",
-   "lugar": "Tokushima, Tokushima",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/tengen/52/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "corea",
-   "torneo": "Women's Kuksu",
-   "ronda": "Final, partida 2",
-   "jugadores": [
-    "Kim Eunji",
-    "Choi Jung"
-   ],
-   "fecha": "2026-12-15",
-   "enlace": "https://gotoeveryone.k2ss.info/news/kr/fk/31/",
-   "fuente": "k2ss"
   },
   {
    "region": "corea",
