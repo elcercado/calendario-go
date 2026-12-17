@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-16T05:48:54.537Z",
+ "actualizado": "2026-12-17T05:50:15.019Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,18 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "corea",
-   "torneo": "Women's Kuksu",
-   "ronda": "Final, partida 3",
-   "jugadores": [
-    "Kim Eunji",
-    "Choi Jung"
-   ],
-   "fecha": "2026-12-16",
-   "enlace": "https://gotoeveryone.k2ss.info/news/kr/fk/31/",
-   "fuente": "k2ss"
   },
   {
    "region": "europa",
