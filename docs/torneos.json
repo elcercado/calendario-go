@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T05:43:07.118Z",
+ "actualizado": "2026-12-20T05:42:04.139Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,48 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "europa",
-   "torneo": "Winter Solstice 2026",
-   "fecha": "2026-12-18",
-   "fecha_fin": "2026-12-19",
-   "lugar": "Bratislava, Eslovaquia",
-   "enlace": "https://sago.sk/tournament/369",
-   "fuente": "egf"
-  },
-  {
-   "region": "mundial",
-   "torneo": "World Go Immortal",
-   "ronda": "1.ª ronda",
-   "fecha": "2026-12-18",
-   "fecha_fin": "2026-12-19",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "europa",
-   "torneo": "4. DSK Cup 2026",
-   "fecha": "2026-12-19",
-   "lugar": "Muelheim an der Ruhr, Alemania",
-   "enlace": "https://www.solarsiedlung.org/dsk/index.html",
-   "fuente": "egf"
-  },
-  {
-   "region": "japon",
-   "torneo": "Teikei Cup (Shunei)",
-   "ronda": "Liga",
-   "fecha": "2026-12-19",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/teikei-s/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "china",
-   "torneo": "Women's Mingren",
-   "ronda": "Partida por el aspirante",
-   "fecha": "2026-12-19",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/fmingren/6/",
-   "fuente": "k2ss"
   },
   {
    "region": "japon",
