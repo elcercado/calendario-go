@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T05:42:04.139Z",
+ "actualizado": "2026-12-21T06:02:42.914Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,14 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "japon",
-   "torneo": "Teikei Cup (Shunei)",
-   "ronda": "Liga",
-   "fecha": "2026-12-20",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/teikei-s/6/",
-   "fuente": "k2ss"
   },
   {
    "region": "mundial",
