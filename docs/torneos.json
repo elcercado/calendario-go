@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T06:02:42.914Z",
+ "actualizado": "2026-12-22T05:55:28.658Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -33,26 +33,6 @@
    "fuente": "egf"
   },
   {
-   "region": "mundial",
-   "torneo": "World Go Immortal",
-   "ronda": "2.ª ronda",
-   "fecha": "2026-12-20",
-   "fecha_fin": "2026-12-21",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "china",
-   "torneo": "Women's Mingren",
-   "ronda": "Final por el título, partida 1",
-   "jugadores": [
-    "Zhou Hongyu"
-   ],
-   "fecha": "2026-12-21",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/fmingren/6/",
-   "fuente": "k2ss"
-  },
-  {
    "region": "japon",
    "torneo": "Teikei Cup (Shunei)",
    "ronda": "Liga",
@@ -65,7 +45,8 @@
    "torneo": "Women's Mingren",
    "ronda": "Final por el título, partida 2",
    "jugadores": [
-    "Zhou Hongyu"
+    "Zhou Hongyu",
+    "Yu Zhiying"
    ],
    "fecha": "2026-12-22",
    "enlace": "https://gotoeveryone.k2ss.info/news/cn/fmingren/6/",
@@ -92,7 +73,8 @@
    "torneo": "Women's Mingren",
    "ronda": "Final por el título, partida 3",
    "jugadores": [
-    "Zhou Hongyu"
+    "Zhou Hongyu",
+    "Yu Zhiying"
    ],
    "fecha": "2026-12-23",
    "enlace": "https://gotoeveryone.k2ss.info/news/cn/fmingren/6/",
@@ -265,6 +247,15 @@
    "fecha_fin": "2027-02-14",
    "lugar": "Blansko, Chequia",
    "enlace": "https://goweb.cz/wp-content/uploads/2026/11/TurnajGoBlansko2027EN-1.pdf",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "Winter GO International Kazakhstan 2027",
+   "fecha": "2027-02-20",
+   "fecha_fin": "2027-02-21",
+   "lugar": "Almaty, Kazajistán",
+   "enlace": "https://kazgo.kz/tournaments/4",
    "fuente": "egf"
   },
   {
@@ -482,6 +473,15 @@
    "fecha_fin": "2027-08-01",
    "lugar": "Den Bosch, Países Bajos",
    "enlace": "https://www.eurogofed.org/calendar/",
+   "fuente": "egf"
+  },
+  {
+   "region": "europa",
+   "torneo": "IV Kunanbayev Cup",
+   "fecha": "2027-09-02",
+   "fecha_fin": "2027-09-05",
+   "lugar": "Almaty, Kazajistán",
+   "enlace": "https://kazgo.kz/tournaments/",
    "fuente": "egf"
   },
   {
