@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T05:55:28.658Z",
+ "actualizado": "2026-12-23T05:55:06.766Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,34 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "japon",
-   "torneo": "Teikei Cup (Shunei)",
-   "ronda": "Liga",
-   "fecha": "2026-12-22",
-   "enlace": "https://gotoeveryone.k2ss.info/news/jp/teikei-s/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "china",
-   "torneo": "Women's Mingren",
-   "ronda": "Final por el título, partida 2",
-   "jugadores": [
-    "Zhou Hongyu",
-    "Yu Zhiying"
-   ],
-   "fecha": "2026-12-22",
-   "enlace": "https://gotoeveryone.k2ss.info/news/cn/fmingren/6/",
-   "fuente": "k2ss"
-  },
-  {
-   "region": "mundial",
-   "torneo": "World Go Immortal",
-   "ronda": "3.ª ronda",
-   "fecha": "2026-12-22",
-   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
-   "fuente": "k2ss"
   },
   {
    "region": "japon",
