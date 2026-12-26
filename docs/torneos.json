@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T05:58:18.963Z",
+ "actualizado": "2026-12-26T05:47:30.622Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -150,6 +150,18 @@
    "fuente": "egf"
   },
   {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "Final, partida 1",
+   "jugadores": [
+    "Shin Minjun",
+    "Shin Jinseo"
+   ],
+   "fecha": "2027-01-27",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
+  },
+  {
    "region": "europa",
    "torneo": "Grand Prix Finale 2026",
    "fecha": "2027-01-28",
@@ -157,6 +169,30 @@
    "lugar": "Vienna, Austria",
    "enlace": "https://www.eurogofed.org/grand-prix-finale-2026/",
    "fuente": "egf"
+  },
+  {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "Final, partida 2",
+   "jugadores": [
+    "Shin Minjun",
+    "Shin Jinseo"
+   ],
+   "fecha": "2027-01-28",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
+  },
+  {
+   "region": "mundial",
+   "torneo": "World Go Immortal",
+   "ronda": "Final, partida 3",
+   "jugadores": [
+    "Shin Minjun",
+    "Shin Jinseo"
+   ],
+   "fecha": "2027-01-29",
+   "enlace": "https://gotoeveryone.k2ss.info/news/wr/world-go-immortal/2/",
+   "fuente": "k2ss"
   },
   {
    "region": "norteamerica",
