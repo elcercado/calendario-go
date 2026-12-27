@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T05:47:30.622Z",
+ "actualizado": "2026-12-27T05:49:03.048Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -31,13 +31,6 @@
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
    "fuente": "egf"
-  },
-  {
-   "region": "norteamerica",
-   "torneo": "2026 Boxing Day Go Tournament",
-   "fecha": "2026-12-26",
-   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3149088",
-   "fuente": "aga"
   },
   {
    "region": "europa",
