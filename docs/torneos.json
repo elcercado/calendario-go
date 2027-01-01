@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T05:58:31.872Z",
+ "actualizado": "2027-01-01T06:00:26.232Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -30,15 +30,6 @@
    "fecha_fin": "2027-02-21",
    "lugar": "online-go, Online",
    "enlace": "https://speedgochampionship.com/",
-   "fuente": "egf"
-  },
-  {
-   "region": "europa",
-   "torneo": "52nd London Open Go Tournament",
-   "fecha": "2026-12-28",
-   "fecha_fin": "2026-12-31",
-   "lugar": "London, UK",
-   "enlace": "https://gocentre.londongo.club/logc-52",
    "fuente": "egf"
   },
   {
