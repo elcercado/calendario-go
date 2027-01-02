@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T06:00:26.232Z",
+ "actualizado": "2027-01-02T05:48:25.954Z",
  "fuentes": [
   {
    "id": "k2ss",
@@ -267,6 +267,14 @@
    "lugar": "Sokolov, Chequia",
    "enlace": "https://sokogo.cz/en/rules/",
    "fuente": "egf"
+  },
+  {
+   "region": "norteamerica",
+   "torneo": "2027 Southern California Go Championship",
+   "fecha": "2027-03-06",
+   "fecha_fin": "2027-03-07",
+   "enlace": "https://usgo.org/content.aspx?page_id=4002&club_id=454497&item_id=3186205",
+   "fuente": "aga"
   },
   {
    "region": "europa",
